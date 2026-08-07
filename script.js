@@ -132,6 +132,7 @@ tailwind.config = {
     // Load external content
     loadExternalContent('how-it-works', 'how-it-works.html');
     loadExternalContent('microservices', 'microservices.html');
+    loadExternalContent('rest-api', 'rest-api.html');
 
     if (mobileMenuBtn) {
         mobileMenuBtn.addEventListener('click', () => {

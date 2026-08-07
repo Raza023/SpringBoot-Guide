@@ -1,0 +1,242 @@
+<header class="mb-12">
+    <h1
+        class="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 mb-4 pb-1">
+        0.4 REST Vs RESTful Vs RESTless
+    </h1>
+    <p class="text-lg text-slate-600 dark:text-slate-400 border-l-4 border-emerald-500 pl-4 italic">
+        Understanding the core differences between REST architectural styles and implementations.
+    </p>
+</header>
+
+<div class="space-y-12">
+    <!-- 1. REST API -->
+    <section id="rest-api-detail" class="scroll-mt-24">
+        <div
+            class="bg-white dark:bg-slate-800 rounded-3xl p-8 shadow-sm border border-slate-100 dark:border-slate-700/50 card-hover relative overflow-hidden group">
+            <div class="absolute top-0 left-0 w-2 h-full bg-emerald-500 opacity-70"></div>
+            <h2 class="text-3xl font-bold mb-6 flex items-center text-slate-800 dark:text-white">
+                <span
+                    class="bg-emerald-600 text-white w-10 h-10 rounded-lg flex items-center justify-center mr-4 shadow-lg shadow-emerald-500/20 text-lg">1</span>
+                REST API
+            </h2>
+
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-lg mb-6">
+                A REST API (Representational State Transfer API) is an interface that conforms to REST architecture principles, introduced by Roy Fielding. It enables communication between client and server using HTTP methods.
+            </p>
+
+            <div class="mb-8">
+                <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-4 flex items-center">
+                    <i class="fa-solid fa-star text-amber-500 mr-2"></i> Key Features:
+                </h3>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <li class="flex items-center p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-700/50 text-slate-700 dark:text-slate-300">
+                        <i class="fa-solid fa-circle-check text-emerald-500 mr-3"></i>
+                        <span>Stateless</span>
+                    </li>
+                    <li class="flex items-center p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-700/50 text-slate-700 dark:text-slate-300">
+                        <i class="fa-solid fa-circle-check text-emerald-500 mr-3"></i>
+                        <span>Uses standard HTTP methods: GET, POST, PUT, DELETE</span>
+                    </li>
+                    <li class="flex items-center p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-700/50 text-slate-700 dark:text-slate-300">
+                        <i class="fa-solid fa-circle-check text-emerald-500 mr-3"></i>
+                        <span>Resource-based URIs (<code class="text-emerald-600 dark:text-emerald-400 font-mono">/users/1</code>)</span>
+                    </li>
+                    <li class="flex items-center p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-700/50 text-slate-700 dark:text-slate-300">
+                        <i class="fa-solid fa-circle-check text-emerald-500 mr-3"></i>
+                        <span>Supports multiple formats: JSON, XML, etc.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Example (Spring Boot) -->
+            <div class="bg-slate-900 rounded-2xl p-6 text-slate-300 font-mono text-sm space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <span class="text-slate-400 text-xs font-bold uppercase tracking-wider flex items-center">
+                        <i class="fa-solid fa-code text-emerald-400 mr-2"></i> Example (Spring Boot)
+                    </span>
+                    <span class="text-xs px-2.5 py-1 bg-emerald-500/10 text-emerald-400 rounded-full border border-emerald-500/20 font-bold">
+                        GET /api/users/1
+                    </span>
+                </div>
+
+                <div>
+                    <p class="text-xs text-slate-400 mb-2 font-sans font-semibold uppercase tracking-wider">Json:</p>
+                    <pre class="bg-slate-950 p-4 rounded-xl text-emerald-400 overflow-x-auto"><code>{
+  "id": 1,
+  "name": "John"
+}</code></pre>
+                </div>
+
+                <div>
+                    <p class="text-xs text-slate-400 mb-2 font-sans font-semibold uppercase tracking-wider">Java:</p>
+                    <pre class="bg-slate-950 p-4 rounded-xl text-blue-300 overflow-x-auto"><code>@GetMapping("/api/users/{id}")
+public ResponseEntity&lt;User&gt; getUser(@PathVariable Long id) {
+    return ResponseEntity.ok(userService.findById(id));
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. RESTful API -->
+    <section id="restful-api-detail" class="scroll-mt-24">
+        <div
+            class="bg-white dark:bg-slate-800 rounded-3xl p-8 shadow-sm border border-slate-100 dark:border-slate-700/50 card-hover relative overflow-hidden group">
+            <div class="absolute top-0 left-0 w-2 h-full bg-indigo-500 opacity-70"></div>
+            <h2 class="text-3xl font-bold mb-6 flex items-center text-slate-800 dark:text-white">
+                <span
+                    class="bg-indigo-600 text-white w-10 h-10 rounded-lg flex items-center justify-center mr-4 shadow-lg shadow-indigo-500/20 text-lg">2</span>
+                RESTful API
+            </h2>
+
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-lg mb-6">
+                A RESTful API is simply a well-implemented REST API. It follows all REST principles strictly. In practice, REST API and RESTful API are used interchangeably, but "RESTful" implies adherence to REST constraints.
+            </p>
+
+            <div class="mb-8">
+                <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-4 flex items-center">
+                    <i class="fa-solid fa-list-check text-indigo-500 mr-2"></i> REST Constraints Followed:
+                </h3>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <li class="flex items-center p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-700/50 text-slate-700 dark:text-slate-300">
+                        <i class="fa-solid fa-check text-indigo-500 mr-3"></i>
+                        <span>Client-server architecture</span>
+                    </li>
+                    <li class="flex items-center p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-700/50 text-slate-700 dark:text-slate-300">
+                        <i class="fa-solid fa-check text-indigo-500 mr-3"></i>
+                        <span>Stateless</span>
+                    </li>
+                    <li class="flex items-center p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-700/50 text-slate-700 dark:text-slate-300">
+                        <i class="fa-solid fa-check text-indigo-500 mr-3"></i>
+                        <span>Cacheable</span>
+                    </li>
+                    <li class="flex items-center p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-700/50 text-slate-700 dark:text-slate-300">
+                        <i class="fa-solid fa-check text-indigo-500 mr-3"></i>
+                        <span>Layered system</span>
+                    </li>
+                    <li class="flex items-center p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-700/50 text-slate-700 dark:text-slate-300">
+                        <i class="fa-solid fa-check text-indigo-500 mr-3"></i>
+                        <span>Uniform interface</span>
+                    </li>
+                    <li class="flex items-center p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-700/50 text-slate-700 dark:text-slate-300">
+                        <i class="fa-solid fa-check text-indigo-500 mr-3"></i>
+                        <span>Code on demand (optional)</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Example -->
+            <div class="bg-slate-900 rounded-2xl p-6 text-slate-300 font-mono text-sm space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <span class="text-slate-400 text-xs font-bold uppercase tracking-wider flex items-center">
+                        <i class="fa-solid fa-code text-indigo-400 mr-2"></i> Example:
+                    </span>
+                </div>
+
+                <div>
+                    <p class="text-xs text-slate-400 mb-2 font-sans font-semibold uppercase tracking-wider">Json:</p>
+                    <pre class="bg-slate-950 p-4 rounded-xl text-indigo-300 overflow-x-auto"><code>{
+  "name": "Ali Raza",
+  "email": "ali@example.com"
+}</code></pre>
+                </div>
+
+                <div>
+                    <p class="text-xs text-slate-400 mb-2 font-sans font-semibold uppercase tracking-wider">Java:</p>
+                    <pre class="bg-slate-950 p-4 rounded-xl text-blue-300 overflow-x-auto"><code>// POST create new user
+@PostMapping
+public ResponseEntity&lt;User&gt; createUser(@RequestBody User user) {
+    return new ResponseEntity&lt;&gt;(userService.createUser(user), HttpStatus.CREATED);
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. RESTless API -->
+    <section id="restless-api-detail" class="scroll-mt-24">
+        <div
+            class="bg-white dark:bg-slate-800 rounded-3xl p-8 shadow-sm border border-slate-100 dark:border-slate-700/50 card-hover relative overflow-hidden group">
+            <div class="absolute top-0 left-0 w-2 h-full bg-rose-500 opacity-70"></div>
+            <h2 class="text-3xl font-bold mb-6 flex items-center text-slate-800 dark:text-white">
+                <span
+                    class="bg-rose-600 text-white w-10 h-10 rounded-lg flex items-center justify-center mr-4 shadow-lg shadow-rose-500/20 text-lg">3</span>
+                RESTless API
+            </h2>
+
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-lg mb-6">
+                A RESTless API does not follow the REST architecture strictly. It's a loosely structured API that might:
+            </p>
+
+            <ul class="space-y-3 mb-8">
+                <li class="flex items-center p-3 bg-rose-50/50 dark:bg-rose-900/10 rounded-xl border border-rose-100 dark:border-rose-900/20 text-slate-700 dark:text-slate-300">
+                    <i class="fa-solid fa-xmark text-rose-500 mr-3"></i>
+                    <span>Use HTTP but not standard, It uses verbs consistently</span>
+                </li>
+                <li class="flex items-center p-3 bg-rose-50/50 dark:bg-rose-900/10 rounded-xl border border-rose-100 dark:border-rose-900/20 text-slate-700 dark:text-slate-300">
+                    <i class="fa-solid fa-xmark text-rose-500 mr-3"></i>
+                    <span>Mix actions into URLs (<code class="text-rose-600 dark:text-rose-400 font-mono">/getUserData</code>)</span>
+                </li>
+                <li class="flex items-center p-3 bg-rose-50/50 dark:bg-rose-900/10 rounded-xl border border-rose-100 dark:border-rose-900/20 text-slate-700 dark:text-slate-300">
+                    <i class="fa-solid fa-xmark text-rose-500 mr-3"></i>
+                    <span>Maintain session state (non-stateless)</span>
+                </li>
+                <li class="flex items-center p-3 bg-rose-50/50 dark:bg-rose-900/10 rounded-xl border border-rose-100 dark:border-rose-900/20 text-slate-700 dark:text-slate-300">
+                    <i class="fa-solid fa-xmark text-rose-500 mr-3"></i>
+                    <span>Behave more like RPC (Remote Procedure Call)</span>
+                </li>
+            </ul>
+
+            <div class="p-4 bg-amber-50 dark:bg-amber-900/20 border-l-4 border-amber-500 rounded-r-xl mb-8">
+                <p class="text-sm font-semibold text-amber-800 dark:text-amber-300">
+                    <i class="fa-solid fa-triangle-exclamation mr-2"></i> Not recommended for modern web APIs.
+                </p>
+            </div>
+
+            <!-- RPC Explanation Box -->
+            <div class="p-6 bg-slate-50 dark:bg-slate-900/50 rounded-2xl border border-slate-200 dark:border-slate-700 mb-8">
+                <h4 class="font-bold text-slate-800 dark:text-white mb-2 flex items-center">
+                    <i class="fa-solid fa-network-wired text-purple-500 mr-2"></i> What is RPC?
+                </h4>
+                <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-4">
+                    RPC is a protocol or style of API where you call a function on a remote system as if it were a local function. You're not working with resources (like REST), you're just invoking actions or procedures.
+                </p>
+
+                <div class="bg-slate-900 rounded-xl p-4 text-slate-300 font-mono text-xs space-y-2">
+                    <p class="text-slate-400 font-sans font-semibold">Example of RPC-style Call:</p>
+                    <p class="text-slate-400">You send:</p>
+                    <p class="text-emerald-400">POST /getUserDetails</p>
+                    <p class="text-slate-400">Content-Type: application/json</p>
+                    <pre class="text-purple-300"><code>{
+  "userId": 5
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- Example of RESTless API -->
+            <div class="bg-slate-900 rounded-2xl p-6 text-slate-300 font-mono text-sm space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <span class="text-slate-400 text-xs font-bold uppercase tracking-wider flex items-center">
+                        <i class="fa-solid fa-code text-rose-400 mr-2"></i> Example of RESTless API:
+                    </span>
+                    <span class="text-xs px-2.5 py-1 bg-rose-500/10 text-rose-400 rounded-full border border-rose-500/20 font-bold">
+                        POST /getUserData
+                    </span>
+                </div>
+
+                <div>
+                    <pre class="bg-slate-950 p-4 rounded-xl text-rose-300 overflow-x-auto"><code>{
+  "userId": 1
+}</code></pre>
+                </div>
+
+                <div>
+                    <pre class="bg-slate-950 p-4 rounded-xl text-blue-300 overflow-x-auto"><code>@PostMapping("/getUserData")
+public User fetchUser(@RequestBody Map&lt;String, Integer&gt; request) {
+    return userService.getUserById(request.get("userId"));
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
