@@ -22,7 +22,7 @@ tailwind.config = {
             </button>
             <div class="relative max-w-5xl max-h-[90vh] flex items-center justify-center transform transition-all duration-500 scale-95 opacity-0">
                 <img src="" alt="Lightbox" class="max-w-full max-h-[85vh] rounded-2xl shadow-2xl border border-white/10 ring-1 ring-white/20 object-contain" />
-                <div class="absolute -bottom-10 left-0 right-0 text-center text-white/50 text-xs font-medium tracking-widest uppercase pointer-events-none">
+                <div id="lightboxCaption" class="absolute -bottom-10 left-0 right-0 text-center text-white/70 text-xs font-medium tracking-widest uppercase pointer-events-none">
                     Interactive Preview
                 </div>
             </div>
@@ -40,10 +40,15 @@ tailwind.config = {
 
     const lightbox = createLightbox();
     const lightboxImg = lightbox.querySelector('img');
+    const lightboxCaption = lightbox.querySelector('#lightboxCaption');
     const lightboxContent = lightbox.querySelector('div:has(img)');
 
-    const openLightbox = (src) => {
+    const openLightbox = (src, title = '') => {
         lightboxImg.src = src;
+        lightboxImg.alt = title;
+        if (lightboxCaption) {
+            lightboxCaption.textContent = title;
+        }
         lightbox.classList.remove('opacity-0', 'pointer-events-none');
         document.body.style.overflow = 'hidden';
         setTimeout(() => {
@@ -62,7 +67,14 @@ tailwind.config = {
         document.querySelectorAll('img:not(.no-lightbox)').forEach(img => {
             if (!img.dataset.lightboxAttached) {
                 img.style.cursor = 'pointer';
-                img.addEventListener('click', () => openLightbox(img.src));
+                img.addEventListener('click', () => {
+                    let title = img.getAttribute('alt') || img.getAttribute('title');
+                    if (!title && img.src) {
+                        const filename = img.src.split('/').pop().split('?')[0];
+                        title = decodeURIComponent(filename).replace(/\.[^/.]+$/, "");
+                    }
+                    openLightbox(img.src, title || 'Interactive Preview');
+                });
                 img.dataset.lightboxAttached = 'true';
             }
         });

@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spring Boot Guide - A Zero to Hero Journey</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='%236db33f' d='M512 32c0 113.6-84.6 207.5-194.2 222C305.2 301.6 256 352 256 416c0 35.3 28.7 64 64 64c8.8 0 16 7.2 16 16s-7.2 16-16 16c-53 0-96-43-96-96c0-48.4 28.7-90.1 70.3-109.9C180.5 288.6 96 195.1 96 81.3C96 54.1 106.8 28.5 125.7 9.6C129.5 5.8 135 4 140.4 4.8c121.2 18.2 215.6 112.6 233.8 233.8C388.5 128.9 482 44.5 495.7 4.8C496.5 .5 500.3-1.8 504.1-1.8C508.5-1.8 512 1.7 512 32z'/></svg>">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
@@ -241,8 +243,7 @@
                                 <i class="fa-solid fa-network-wired text-emerald-500"></i>
                             </span>
                             <span class="flex-1">0.4 REST Vs RESTful Vs RESTless</span>
-                            <span
-                                onclick="event.stopPropagation(); toggleSubMenu('rest-submenu', this.parentElement)"
+                            <span onclick="event.stopPropagation(); toggleSubMenu('rest-submenu', this.parentElement)"
                                 class="p-2 -mr-2 hover:bg-black/5 dark:hover:bg-white/10 rounded-lg transition-colors flex items-center justify-center">
                                 <i class="fa-solid fa-chevron-down text-xs opacity-50 chevron-icon"></i>
                             </span>
@@ -303,10 +304,12 @@
                         <div
                             class="prose prose-slate dark:prose-invert max-w-none space-y-5 text-slate-600 dark:text-slate-300">
                             <span class="text-lg font-medium">
-                                <ul class="list-disc pl-5 space-y-3">
+                                <ol class="list-decimal pl-5 space-y-3">
                                     <li>
                                         Widely used EE framework. EE: <span class="text-sm opacity-80 italic">"Also
-                                            called Jakarta EE(Enterprise Edition or previously named J2EE) is indeed an
+                                            called <b class="text-spring">Jakarta EE(Enterprise Edition or previously
+                                                named J2EE)</b> is
+                                            indeed an
                                             umbrella or abstract specification (expressed in a formal language). Anybody
                                             is open to develop and provide a working implementation of the
                                             specification. Enterprise JavaBeans(EJB) is part of the Jakarta EE
@@ -317,20 +320,24 @@
                                     <li>Focuses on several areas of an application.</li>
                                     <li>
                                         Provides a wide range of features:
-                                        <ul class="list-circle pl-6 mt-2 space-y-2 text-sm opacity-90">
-                                            <li>Spring core,</li>
-                                            <li>MVC,</li>
+                                        <ol type="i" class="list-[lower-roman] pl-6 mt-2 space-y-2 text-sm opacity-90">
+                                            <li>Spring core</li>
+                                            <li>MVC</li>
                                             <li>AOP for cross-cutting logic <span class="opacity-80 italic">"concerns
                                                     that are spread across various parts of your application like u have
                                                     a lot of modules in your application having different concerns one
                                                     is doing one thing, other one is doing completely a separate thing
                                                     and they are communicating with each other" e.g.,
-                                                    @AuditTrail</span>,</li>
-                                            <li>Spring ORM (like JPA/Hibernate) AND Spring JDBC (for persistence layer)</li>
-                                        </ul>
+                                                    @AuditTrail</span> (Example project in spring boot: <a
+                                                    href="https://github.com/Raza023/SpringBoot/tree/main/19%20AOP%20AuditTrail/aop"
+                                                    class="text-spring hover:text-blue-600 dark:hover:text-blue-400 transition-colors"><b>AOP
+                                                        AuditTrail</b></a>)</li>
+                                            <li>Spring ORM (like JPA/Hibernate) AND Spring JDBC (for persistence layer)
+                                            </li>
+                                        </ol>
                                     </li>
                                     <li>Dependency Injection (helps to create loosely coupled applications.)</li>
-                                </ul>
+                                </ol>
                             </span>
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
