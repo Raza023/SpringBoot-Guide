@@ -341,6 +341,91 @@
                             </span>
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+
+                                <div
+                                    class="bg-white dark:bg-slate-800/50 rounded-3xl p-8 border border-slate-100 dark:border-slate-700/50 shadow-xl shadow-emerald-500/5 backdrop-blur-sm transition-all duration-500 hover:shadow-emerald-500/10">
+                                    <div class="flex items-center gap-4 mb-6">
+                                        <div
+                                            class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-100 to-emerald-200 dark:from-emerald-900/40 dark:to-emerald-800/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shadow-inner">
+                                            <img src="./images/Cohesion.png" alt="Cohesion"
+                                                class="w-10 h-10 object-contain" />
+                                        </div>
+                                        <div>
+                                            <h3 id="cohesion"
+                                                class="text-2xl font-bold text-slate-800 dark:text-white scroll-mt-24">
+                                                Cohesion</h3>
+                                            <p
+                                                class="text-emerald-600 dark:text-emerald-400 text-sm font-semibold tracking-wide uppercase">
+                                                Module Integrity</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="space-y-8">
+                                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                            <span class="font-bold text-slate-800 dark:text-white">Togetherness of
+                                                module's elements.</span>
+                                            High cohesion indicates that functionalities within a module are
+                                            <span
+                                                class="text-emerald-500 font-semibold underline decoration-emerald-500/30 underline-offset-4">strongly
+                                                related</span>.
+                                        </p>
+
+                                        <div id="low-cohesion"
+                                            class="bg-rose-50/50 dark:bg-rose-900/10 rounded-2xl p-6 border border-rose-100/50 dark:border-rose-900/20 group/low scroll-mt-24">
+                                            <div class="flex items-center gap-2 mb-3">
+                                                <div class="w-2 h-2 rounded-full bg-rose-500"></div>
+                                                <h4 class="font-bold text-rose-700 dark:text-rose-400">Low Cohesion</h4>
+                                            </div>
+                                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">
+                                                A class or module <span
+                                                    class="text-rose-600 dark:text-rose-300 font-medium">tries to do too
+                                                    many unrelated things</span>,
+                                                which makes it harder to understand and maintain.
+                                            </p>
+                                            <div
+                                                class="relative overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 mb-4">
+                                                <img src="./images/Low cohesion.png" alt="Low Cohesion"
+                                                    class="w-full h-auto transition-transform duration-500 group-hover/low:scale-[1.02]" />
+                                            </div>
+                                            <div
+                                                class="p-4 bg-white/50 dark:bg-slate-800/50 rounded-xl text-xs text-slate-500 dark:text-slate-400 italic">
+                                                <strong>Example:</strong> <code class="text-rose-500">Adder class</code>
+                                                containing both logic (<code>add()</code>) and UI methods
+                                                (<code>input()</code>, <code>display()</code>), hence low reusability,
+                                                readability and testability.
+                                            </div>
+                                        </div>
+
+                                        <div id="high-cohesion"
+                                            class="bg-emerald-50/50 dark:bg-emerald-900/10 rounded-2xl p-6 border border-emerald-100/50 dark:border-emerald-900/20 group/high scroll-mt-24">
+                                            <div class="flex items-center gap-2 mb-3">
+                                                <div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+                                                <h4 class="font-bold text-emerald-700 dark:text-emerald-400">High
+                                                    Cohesion</h4>
+                                            </div>
+                                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">
+                                                A class or module <span
+                                                    class="text-emerald-600 dark:text-emerald-300 font-medium">does one
+                                                    thing and does it well</span>. High cohesion means functionalities
+                                                of a module are strongly related.
+                                            </p>
+                                            <div
+                                                class="relative overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 mb-4">
+                                                <img src="./images/High cohesion.png" alt="High Cohesion"
+                                                    class="w-full h-auto transition-transform duration-500 group-hover/high:scale-[1.02]" />
+                                            </div>
+                                            <div
+                                                class="p-4 bg-white/50 dark:bg-slate-800/50 rounded-xl text-xs text-slate-500 dark:text-slate-400 italic">
+                                                <strong>Example:</strong> Specialized <code
+                                                    class="text-emerald-500">Window class</code> (UI has input() and
+                                                display() which are ui methods) separated from <code
+                                                    class="text-emerald-500">Calculator class</code> (has Add(),
+                                                Subtract(), Multiply() and Divide() which are the logic methods).
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <div
                                     class="bg-white dark:bg-slate-800/50 rounded-3xl p-8 border border-slate-100 dark:border-slate-700/50 shadow-xl shadow-indigo-500/5 backdrop-blur-sm transition-all duration-500 hover:shadow-indigo-500/10">
                                     <div class="flex items-center gap-4 mb-6">
@@ -415,87 +500,7 @@
                                     </div>
                                 </div>
 
-                                <div
-                                    class="bg-white dark:bg-slate-800/50 rounded-3xl p-8 border border-slate-100 dark:border-slate-700/50 shadow-xl shadow-emerald-500/5 backdrop-blur-sm transition-all duration-500 hover:shadow-emerald-500/10">
-                                    <div class="flex items-center gap-4 mb-6">
-                                        <div
-                                            class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-100 to-emerald-200 dark:from-emerald-900/40 dark:to-emerald-800/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shadow-inner">
-                                            <img src="./images/Cohesion.png" alt="Cohesion"
-                                                class="w-10 h-10 object-contain" />
-                                        </div>
-                                        <div>
-                                            <h3 id="cohesion"
-                                                class="text-2xl font-bold text-slate-800 dark:text-white scroll-mt-24">
-                                                Cohesion</h3>
-                                            <p
-                                                class="text-emerald-600 dark:text-emerald-400 text-sm font-semibold tracking-wide uppercase">
-                                                Module Integrity</p>
-                                        </div>
-                                    </div>
-
-                                    <div class="space-y-8">
-                                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-                                            <span class="font-bold text-slate-800 dark:text-white">Togetherness of
-                                                module's elements.</span>
-                                            High cohesion indicates that functionalities within a module are
-                                            <span
-                                                class="text-emerald-500 font-semibold underline decoration-emerald-500/30 underline-offset-4">strongly
-                                                related</span>.
-                                        </p>
-
-                                        <div id="low-cohesion"
-                                            class="bg-rose-50/50 dark:bg-rose-900/10 rounded-2xl p-6 border border-rose-100/50 dark:border-rose-900/20 group/low scroll-mt-24">
-                                            <div class="flex items-center gap-2 mb-3">
-                                                <div class="w-2 h-2 rounded-full bg-rose-500"></div>
-                                                <h4 class="font-bold text-rose-700 dark:text-rose-400">Low Cohesion</h4>
-                                            </div>
-                                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">
-                                                A class or module <span
-                                                    class="text-rose-600 dark:text-rose-300 font-medium">tries to do too
-                                                    many unrelated things</span>,
-                                                creating maintenance challenges.
-                                            </p>
-                                            <div
-                                                class="relative overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 mb-4">
-                                                <img src="./images/Low cohesion.png" alt="Low Cohesion"
-                                                    class="w-full h-auto transition-transform duration-500 group-hover/low:scale-[1.02]" />
-                                            </div>
-                                            <div
-                                                class="p-4 bg-white/50 dark:bg-slate-800/50 rounded-xl text-xs text-slate-500 dark:text-slate-400 italic">
-                                                <strong>Example:</strong> <code class="text-rose-500">Adder class</code>
-                                                containing both logic (<code>add()</code>) and UI methods
-                                                (<code>input()</code>, <code>display()</code>).
-                                            </div>
-                                        </div>
-
-                                        <div id="high-cohesion"
-                                            class="bg-emerald-50/50 dark:bg-emerald-900/10 rounded-2xl p-6 border border-emerald-100/50 dark:border-emerald-900/20 group/high scroll-mt-24">
-                                            <div class="flex items-center gap-2 mb-3">
-                                                <div class="w-2 h-2 rounded-full bg-emerald-500"></div>
-                                                <h4 class="font-bold text-emerald-700 dark:text-emerald-400">High
-                                                    Cohesion</h4>
-                                            </div>
-                                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">
-                                                A class or module <span
-                                                    class="text-emerald-600 dark:text-emerald-300 font-medium">does one
-                                                    thing and does it well</span>.
-                                            </p>
-                                            <div
-                                                class="relative overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 mb-4">
-                                                <img src="./images/High cohesion.png" alt="High Cohesion"
-                                                    class="w-full h-auto transition-transform duration-500 group-hover/high:scale-[1.02]" />
-                                            </div>
-                                            <div
-                                                class="p-4 bg-white/50 dark:bg-slate-800/50 rounded-xl text-xs text-slate-500 dark:text-slate-400 italic">
-                                                <strong>Example:</strong> Specialized <code
-                                                    class="text-emerald-500">Window class</code> (UI has input() and
-                                                display() which are ui methods) separated from <code
-                                                    class="text-emerald-500">Calculator class</code> (has Add(),
-                                                Subtract(), Multiply() and Divide() which are the logic methods).
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                
                             </div>
                         </div>
                     </section>
