@@ -265,12 +265,51 @@
                             </a>
                         </div>
                     </div>
+                    <div class="group/menu mt-2">
+                        <div onclick="toggleSubMenu('solid-submenu', this); showSection('solid-principles')"
+                            class="menu-item w-full flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200 hover:bg-slate-100 dark:hover:bg-slate-800/50 focus:outline-none text-left mb-1 cursor-pointer">
+                            <span
+                                class="w-8 h-8 rounded-lg flex items-center justify-center bg-white/20 mr-3 shadow-sm border border-slate-200/50 dark:border-slate-700/50">
+                                <i class="fa-solid fa-cubes text-spring"></i>
+                            </span>
+                            <span class="flex-1">0.5 S.O.L.I.D Principles</span>
+                            <span onclick="event.stopPropagation(); toggleSubMenu('solid-submenu', this.parentElement)"
+                                class="p-2 -mr-2 hover:bg-black/5 dark:hover:bg-white/10 rounded-lg transition-colors flex items-center justify-center">
+                                <i class="fa-solid fa-chevron-down text-xs opacity-50 chevron-icon"></i>
+                            </span>
+                        </div>
+
+                        <div id="solid-submenu"
+                            class="submenu-container ml-11 flex flex-col space-y-1 border-l-2 border-slate-200 dark:border-slate-800/50 pl-4 py-1">
+                            <a href="#solid-overview" onclick="showSection('solid-principles')"
+                                class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-spring dark:hover:text-spring transition-colors py-1.5 flex items-center">
+                                <i class="fa-solid fa-chevron-right text-[10px] mr-2 opacity-50"></i> Overview
+                            </a>
+                            <a href="#solid-single-responsibility" onclick="showSection('solid-principles')"
+                                class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-spring dark:hover:text-spring transition-colors py-1.5 flex items-center">
+                                <i class="fa-solid fa-chevron-right text-[10px] mr-2 opacity-50"></i> Single Responsibility
+                            </a>
+                            <a href="#solid-open-closed" onclick="showSection('solid-principles')"
+                                class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-spring dark:hover:text-spring transition-colors py-1.5 flex items-center">
+                                <i class="fa-solid fa-chevron-right text-[10px] mr-2 opacity-50"></i> Open/Closed
+                            </a>
+                            <a href="#solid-liskov-substitution" onclick="showSection('solid-principles')"
+                                class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-spring dark:hover:text-spring transition-colors py-1.5 flex items-center">
+                                <i class="fa-solid fa-chevron-right text-[10px] mr-2 opacity-50"></i> Liskov Substitution
+                            </a>
+                            <a href="#solid-interface-segregation" onclick="showSection('solid-principles')"
+                                class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-spring dark:hover:text-spring transition-colors py-1.5 flex items-center">
+                                <i class="fa-solid fa-chevron-right text-[10px] mr-2 opacity-50"></i> Interface Segregation
+                            </a>
+                            <a href="#solid-dependency-inversion" onclick="showSection('solid-principles')"
+                                class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-spring dark:hover:text-spring transition-colors py-1.5 flex items-center">
+                                <i class="fa-solid fa-chevron-right text-[10px] mr-2 opacity-50"></i> Dependency Inversion
+                            </a>
+                        </div>
+                    </div>
                 </nav>
             </div>
 
-            <div class="absolute bottom-0 w-full p-5 border-t border-slate-200 dark:border-slate-800">
-                <p class="text-xs text-slate-500 text-center">By Hassan Raza</p>
-            </div>
         </aside>
 
         <!-- Main Content Area -->
@@ -702,6 +741,11 @@
                 <!-- 0.4 Section: REST Vs RESTful Vs RESTless -->
                 <div id="rest-api" class="content-section space-y-12 pb-20">
                     <!-- Content will be loaded from rest-api.html -->
+                </div>
+
+                <!-- 0.5 Section: S.O.L.I.D Principles -->
+                <div id="solid-principles" class="content-section space-y-8 pb-20">
+                    <!-- Content will be loaded from solid-principles.html -->
                 </div>
 
             </div>

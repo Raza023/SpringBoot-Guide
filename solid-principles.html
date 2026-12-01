@@ -1,0 +1,194 @@
+<header class="mb-12">
+    <h1
+        class="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-spring to-blue-500 mb-4 pb-1">
+        <span id="solid-overview">0.5 S.O.L.I.D Principles:</span>
+    </h1>
+</header>
+
+<section
+    class="bg-white dark:bg-slate-800 rounded-3xl p-8 shadow-sm border border-slate-100 dark:border-slate-700/50 card-hover relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-2 h-full bg-spring opacity-70"></div>
+    <div class="prose prose-slate dark:prose-invert max-w-none space-y-5 text-slate-600 dark:text-slate-300">
+        <p>We need SOLID principles to create:</p>
+        <ul class="list-disc pl-6 space-y-2">
+            <li>Maintainable</li>
+            <li>Flexible</li>
+            <li>Understandable</li>
+        </ul>
+        <p>Software solutions.</p>
+    </div>
+</section>
+
+<section
+    class="bg-white dark:bg-slate-800 rounded-3xl p-8 shadow-sm border border-slate-100 dark:border-slate-700/50 card-hover relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-2 h-full bg-blue-500 opacity-70"></div>
+    <h2 id="solid-single-responsibility" class="text-2xl font-bold mb-5 text-slate-800 dark:text-white">S stands for single responsibility:</h2>
+    <div class="space-y-5 text-slate-600 dark:text-slate-300 leading-relaxed">
+        <p>Let’s say I have two classes:</p>
+        <pre class="whitespace-pre-wrap rounded-xl bg-slate-100 dark:bg-slate-900 p-5 text-sm"><code>Book(id, name, price, category, language, chapters, createBook() )
+BookFilter(filterBookByCategory(), filterBookByLanguage())</code></pre>
+        <p>And now if I add printBookOnConsole(Book b) function in BookFilter class it will be a violation of Single responsibility. So I have to create a third class “BookPrinter”.</p>
+        <pre class="whitespace-pre-wrap rounded-xl bg-slate-100 dark:bg-slate-900 p-5 text-sm"><code>BookPrinter(printBookOnConsole(Book b), printBookOnFile(Book b))</code></pre>
+    </div>
+</section>
+
+<section
+    class="bg-white dark:bg-slate-800 rounded-3xl p-8 shadow-sm border border-slate-100 dark:border-slate-700/50 card-hover relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-2 h-full bg-emerald-500 opacity-70"></div>
+    <h2 id="solid-open-closed" class="text-2xl font-bold mb-5 text-slate-800 dark:text-white">O stands for Open Close Principle:</h2>
+    <div class="space-y-5 text-slate-600 dark:text-slate-300 leading-relaxed">
+        <p>A class should be Open for Extension and Close for Modification.</p>
+        <p>Let’s say I have a class Guitar(make, made, volume);</p>
+        <p>If I have to add another attribute “color” in this class, it can affect the code. Maybe some features will be affected or some other issues can arise.</p>
+        <p>So what we can do we can create another</p>
+        <pre class="whitespace-pre-wrap rounded-xl bg-slate-100 dark:bg-slate-900 p-5 text-sm"><code>class ModernGuitar extends Guitar(
+private int color;
+ModernGuitar(make, made, volume, color) {
+super(make, made, volume);
+this.color=color;
+}
+)</code></pre>
+    </div>
+</section>
+
+<section
+    class="bg-white dark:bg-slate-800 rounded-3xl p-8 shadow-sm border border-slate-100 dark:border-slate-700/50 card-hover relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-2 h-full bg-amber-500 opacity-70"></div>
+    <h2 id="solid-liskov-substitution" class="text-2xl font-bold mb-5 text-slate-800 dark:text-white">L stands for Leskov's Substitution Principle (LSP):</h2>
+    <div class="space-y-5 text-slate-600 dark:text-slate-300 leading-relaxed">
+        <p>It states that the objects of a superclass should be replaceable/interchangable with objects of its subclasses without breaking the correctness of the program.</p>
+        <p>For example we have 4 classes</p>
+        <pre class="whitespace-pre-wrap rounded-xl bg-slate-100 dark:bg-slate-900 p-5 text-sm"><code>MotorVehicle (numberOfWheels(), enginePower())
+Bike extends MotorVehicle (@override numberOfWheels()) //it will use engine power of MotorVehicle.
+Car extends MotorVehicle (@override numberOfWheels(), @override enginePower())
+Bicycle extends MotorVehicle (@override enginePower() 🙂can’t do this as we know there is no engine for bicycle.)</code></pre>
+    </div>
+</section>
+
+<section
+    class="bg-white dark:bg-slate-800 rounded-3xl p-8 shadow-sm border border-slate-100 dark:border-slate-700/50 card-hover relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-2 h-full bg-indigo-500 opacity-70"></div>
+    <h2 id="solid-interface-segregation" class="text-2xl font-bold mb-5 text-slate-800 dark:text-white">Interface Segregation Principle (ISP)</h2>
+    <div class="space-y-5 text-slate-600 dark:text-slate-300 leading-relaxed">
+        <p>A class should not be forced to implement methods it doesn’t need.</p>
+        <p>Instead of one big “fat” interface, make smaller, more specific interfaces.</p>
+        <h3 class="font-bold text-slate-800 dark:text-white">❌ Bad Example (violates ISP):</h3>
+        <pre class="whitespace-pre-wrap rounded-xl bg-slate-100 dark:bg-slate-900 p-5 text-sm"><code>interface Worker {
+    void work();
+    void eat();
+}
+
+class Robot implements Worker {
+    @Override
+    public void work() {
+        System.out.println("Robot is working.");
+    }
+
+    // ❌ Robots don't eat, but still must implement eat()
+    @Override
+    public void eat() {
+        throw new UnsupportedOperationException("Robot does not eat!");
+    }
+}</code></pre>
+        <h3 class="font-bold text-slate-800 dark:text-white">✅ Good Example (follows ISP):</h3>
+        <pre class="whitespace-pre-wrap rounded-xl bg-slate-100 dark:bg-slate-900 p-5 text-sm"><code>interface Workable {
+    void work();
+}
+
+interface Eatable {
+    void eat();
+}
+
+class Human implements Workable, Eatable {
+    public void work() { System.out.println("Human working."); }
+    public void eat() { System.out.println("Human eating."); }
+}
+
+class Robot implements Workable {
+    public void work() { System.out.println("Robot working."); }
+}</code></pre>
+        <p>✔️ Now each class only implements what it really needs.</p>
+    </div>
+</section>
+
+<section
+    class="bg-white dark:bg-slate-800 rounded-3xl p-8 shadow-sm border border-slate-100 dark:border-slate-700/50 card-hover relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-2 h-full bg-rose-500 opacity-70"></div>
+    <h2 id="solid-dependency-inversion" class="text-2xl font-bold mb-5 text-slate-800 dark:text-white">Dependency Inversion Principle (DIP)</h2>
+    <div class="space-y-5 text-slate-600 dark:text-slate-300 leading-relaxed">
+        <p>High-level modules should not depend on low-level modules.</p>
+        <p>Both should depend on abstractions (interfaces).</p>
+        <h3 class="font-bold text-slate-800 dark:text-white">❌ Bad Example (violates DIP):</h3>
+        <pre class="whitespace-pre-wrap rounded-xl bg-slate-100 dark:bg-slate-900 p-5 text-sm"><code>class MySQLDatabase {
+    public void saveData(String data) {
+        System.out.println("Saving to MySQL: " + data);
+    }
+}
+
+class UserService {
+    private MySQLDatabase db = new MySQLDatabase(); // ❌ tightly coupled
+
+    public void saveUser(String user) {
+        db.saveData(user);
+    }
+}</code></pre>
+        <p>If tomorrow you want to use PostgreSQL, you must change UserService.</p>
+        <h3 class="font-bold text-slate-800 dark:text-white">✅ Good Example (follows DIP):</h3>
+        <pre class="whitespace-pre-wrap rounded-xl bg-slate-100 dark:bg-slate-900 p-5 text-sm"><code>// Abstraction
+interface Database {
+    void saveData(String data);
+}
+
+// Low-level module
+class MySQLDatabase implements Database {
+    public void saveData(String data) {
+        System.out.println("Saving to MySQL: " + data);
+    }
+}
+
+class PostgreSQLDatabase implements Database {
+    public void saveData(String data) {
+        System.out.println("Saving to PostgreSQL: " + data);
+    }
+}
+
+// High-level module
+class UserService {
+    private Database db; // depends on abstraction, not concrete class
+
+    public UserService(Database db) {
+        this.db = db;
+    }
+
+    public void saveUser(String user) {
+        db.saveData(user);
+    }
+}
+
+// Demo
+public class Main {
+    public static void main(String[] args) {
+        Database db = new MySQLDatabase();   // can switch to PostgreSQL easily
+        UserService service = new UserService(db);
+        service.saveUser("Hassan");
+    }
+}</code></pre>
+        <p>✔️ UserService now depends only on the Database interface → easily extendable.</p>
+    </div>
+</section>
+
+<section
+    class="bg-white dark:bg-slate-800 rounded-3xl p-8 shadow-sm border border-slate-100 dark:border-slate-700/50 card-hover relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-2 h-full bg-spring opacity-70"></div>
+    <h2 class="text-2xl font-bold mb-5 text-slate-800 dark:text-white">✅ Here’s a quick recap of all SOLID principles:</h2>
+    <div class="space-y-5 text-slate-600 dark:text-slate-300 leading-relaxed">
+        <ul class="list-disc pl-6 space-y-2">
+            <li>S (SRP – Single Responsibility): One class = one responsibility (reason to change).</li>
+            <li>O (OCP – Open/Closed): Open for extension, closed for modification.</li>
+            <li>L (LSP – Liskov Substitution): Subclasses must be substitutable for their parent without breaking behavior.</li>
+            <li>I (ISP – Interface Segregation): Split large interfaces → no class should implement unused methods.</li>
+            <li>D (DIP – Dependency Inversion): Depend on abstractions, not concrete implementations.</li>
+        </ul>
+        <p>👉 Basically: Small, focused classes + flexible extensions + safe inheritance + lean interfaces + abstraction-based design.</p>
+    </div>
+</section>
